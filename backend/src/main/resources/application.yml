@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: veritas-q
+  datasource:
+    # Par défaut : H2 en mémoire (exécution locale sans Docker).
+    # Docker Compose surcharge ces valeurs pour PostgreSQL 16.
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:veritasq;DB_CLOSE_DELAY=-1}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate.format_sql: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+veritas:
+  ai:
+    # L'extraction IA utilise Claude si ANTHROPIC_API_KEY est défini, sinon le moteur heuristique.
+    enabled: ${VERITAS_AI_ENABLED:true}
+    model: ${VERITAS_AI_MODEL:claude-opus-5-5}
+  cors:
+    origins: ${VERITAS_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
