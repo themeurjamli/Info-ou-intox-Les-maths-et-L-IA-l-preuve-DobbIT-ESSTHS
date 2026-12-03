@@ -14,7 +14,7 @@ docker compose up --build
 ```
 
 | Service    | URL                              |
-|------------|----------------------------------|
+|------------|---------------------------------|
 | Frontend   | http://localhost:5173            |
 | Backend    | http://localhost:8081/api/health |
 | PostgreSQL | interne (`db:5432`)              |
