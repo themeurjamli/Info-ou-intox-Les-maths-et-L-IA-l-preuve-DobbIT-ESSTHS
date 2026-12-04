@@ -120,6 +120,14 @@ body {
   background: rgba(255, 255, 255, .03);
 }
 .btn-ghost:not(:disabled):hover { border-color: rgba(41, 197, 232, .6); background: rgba(41, 197, 232, .07); }
+.btn-gold {
+  color: #1a1206;
+  font-weight: 600;
+  background: linear-gradient(100deg, #f7dea0, #E6B85C 55%, #c99238);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .2) inset, 0 10px 40px -10px rgba(230, 184, 92, .75);
+}
+.btn-gold:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255,255,255,.3) inset, 0 16px 50px -10px rgba(230, 184, 92, .95); }
+.media-glow { box-shadow: 0 0 0 1px rgba(41, 197, 232, .22), 0 40px 120px -50px rgba(41, 197, 232, .6); }
 
 :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; border-radius: 8px; }
 

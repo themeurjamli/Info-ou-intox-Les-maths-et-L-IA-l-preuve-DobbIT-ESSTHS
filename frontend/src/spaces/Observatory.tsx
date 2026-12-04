@@ -21,6 +21,73 @@ const DEMO_LOOK: Record<string, { a: string; b: string; ring?: boolean }> = {
   nuance: { a: '#bfeeff', b: '#1d6f8f' },
 }
 
+const VIDEO_URL = '/InfoIntox.mp4'
+const PDF_URL = '/VERITAS-Q.pdf'
+
+/** Fait défiler jusqu'au dossier puis lance la vidéo (le clic de l'utilisateur autorise la lecture avec le son). */
+function playDemoVideo(calm: boolean) {
+  document.getElementById('dossier')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+  const v = document.getElementById('demo-video') as HTMLVideoElement | null
+  v?.play().catch(() => {})
+}
+
+function MediaDossier() {
+  return (
+    <section id="dossier" className="scroll-mt-10 rise" aria-label="Vidéo de démonstration et présentation">
+      <div className="eyebrow mb-3">Dossier du projet</div>
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <h2 className="display text-5xl">VERITAS-Q en action</h2>
+        <p className="text-muted max-w-md text-sm">La démonstration vidéo complète et la présentation des fonctionnalités, des méthodes et des limites, accessibles en un clic.</p>
+      </div>
+
+      <div className="grid lg:grid-cols-[1.65fr_1fr] gap-5">
+        {/* Vidéo */}
+        <div className="glass corners media-glow p-3 md:p-4">
+          <div className="flex items-center justify-between px-1 pb-3">
+            <span className="hud-label flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-gold" aria-hidden /> Démonstration vidéo
+            </span>
+            <a href={VIDEO_URL} download className="mono text-[10px] text-muted hover:text-cyan">Télécharger ↓</a>
+          </div>
+          <video
+            id="demo-video"
+            className="w-full aspect-video rounded-xl bg-night"
+            src={`${VIDEO_URL}#t=0.5`}
+            controls
+            preload="metadata"
+            playsInline
+          >
+            Votre navigateur ne lit pas cette vidéo. <a href={VIDEO_URL} download>Télécharger la vidéo</a>.
+          </video>
+        </div>
+
+        {/* Présentation PDF */}
+        <div className="glass corners p-6 flex flex-col">
+          <span className="hud-label">Présentation · PDF</span>
+          <a href={PDF_URL} target="_blank" rel="noopener" className="group relative block my-7 mx-auto w-full max-w-[300px] aspect-[16/10]" aria-label="Ouvrir la présentation PDF">
+            <span className="absolute inset-0 rounded-lg border border-white/10 bg-deep rotate-[-7deg] translate-x-[-10px] transition-transform duration-500 group-hover:rotate-[-11deg]" aria-hidden />
+            <span className="absolute inset-0 rounded-lg border border-white/10 bg-deep rotate-[4deg] translate-x-[8px] transition-transform duration-500 group-hover:rotate-[8deg]" aria-hidden />
+            <span className="absolute inset-0 rounded-lg border border-cyan/40 bg-gradient-to-br from-deep to-night overflow-hidden flex flex-col justify-between p-4 shadow-2xl transition-transform duration-500 group-hover:-translate-y-1.5">
+              <span className="holo absolute inset-0 opacity-40" aria-hidden />
+              <span className="relative mono text-[9px] tracking-widest text-cyan">NUIT DE L’INFO 2026</span>
+              <span className="relative">
+                <span className="block display text-3xl text-gradient leading-none">VERITAS-Q</span>
+                <span className="block text-[11px] text-muted mt-1.5">Fonctionnalités · méthodes · limites</span>
+              </span>
+            </span>
+          </a>
+          <h3 className="text-xl font-medium">La présentation du projet</h3>
+          <p className="text-sm text-muted mt-2 leading-relaxed">L’idée, les six espaces, les mathématiques utilisées et les limites du résultat.</p>
+          <div className="mt-auto pt-6 flex flex-wrap gap-3">
+            <a className="btn btn-primary" href={PDF_URL} target="_blank" rel="noopener">Ouvrir <span aria-hidden>↗</span></a>
+            <a className="btn btn-ghost" href={PDF_URL} download>Télécharger</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function Observatory({ refreshKey, onRunDemo, onOpen, onStart, calm, aiMode }: {
   refreshKey: number
   onRunDemo: (text: string) => void
@@ -50,7 +117,7 @@ export function Observatory({ refreshKey, onRunDemo, onOpen, onStart, calm, aiMo
       {/* ------------------------------------------------ HERO */}
       <section className="grid lg:grid-cols-[1.05fr_1fr] gap-10 items-center min-h-[78vh]">
         <div className="rise">
-          <div className="eyebrow mb-6">Nuit de l’Info 2026 · « Info ou intox ? Les maths et l’IA à l’épreuve »</div>
+          <div className="eyebrow mb-6">« Info ou intox ? Les maths et l’IA à l’épreuve »</div>
           <h1 className="display text-[clamp(64px,10vw,150px)] text-gradient">VERITAS-Q</h1>
           <p className="display italic text-3xl md:text-4xl mt-4 text-ink/90">Beyond information. <span className="text-gold">Towards evolving knowledge.</span></p>
           <p className="text-lg text-muted mt-6 max-w-xl leading-relaxed">
@@ -63,6 +130,14 @@ export function Observatory({ refreshKey, onRunDemo, onOpen, onStart, calm, aiMo
             </button>
             <a href="#demos" className="btn btn-ghost">Voir les démonstrations</a>
           </div>
+          <div className="flex flex-wrap gap-3 mt-3">
+            <button className="btn btn-gold" onClick={() => playDemoVideo(calm)}>
+              <span aria-hidden>▶</span> Vidéo de démonstration
+            </button>
+            <a className="btn btn-ghost" href={PDF_URL} target="_blank" rel="noopener">
+              Présentation PDF <span aria-hidden>↗</span>
+            </a>
+          </div>
           <div className="flex flex-wrap gap-2 mt-8 text-xs text-muted">
             <span className="chip">Extraction : {aiMode === 'claude' ? 'IA Claude' : 'moteur heuristique'}</span>
             <span className="chip">L’IA n’est pas une preuve</span>
@@ -71,6 +146,10 @@ export function Observatory({ refreshKey, onRunDemo, onOpen, onStart, calm, aiMo
         </div>
         <HeroPlanet calm={calm} />
       </section>
+
+      {/* ------------------------------------------------ DOSSIER : VIDÉO + PDF */}
+      <MediaDossier />
+
 
       {/* ------------------------------------------------ STATS */}
       <section className="grid grid-cols-2 lg:grid-cols-5 gap-4 rise" aria-label="Statistiques du laboratoire">

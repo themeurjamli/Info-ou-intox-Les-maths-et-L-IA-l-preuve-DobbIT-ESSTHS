@@ -11,5 +11,7 @@ export default defineConfig({
     port: 5173,
     host: true,
     proxy: { '/api': { target, changeOrigin: true } },
+    // Les médias lourds (vidéo, PDF) ne sont pas surveillés : un fichier en cours d'écriture faisait planter le serveur.
+    watch: { ignored: ['**/public/**/*.mp4', '**/public/**/*.pdf'] },
   },
 })
